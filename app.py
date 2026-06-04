@@ -319,9 +319,15 @@ if st.session_state.sku_list is not None and 'type' in st.session_state.raw_df.c
     ]]
     total_return_rate = trq/toq if toq else 0
     total_gross_rate = total_gross_profit / total_sales if total_sales else 0
+
+    # 新增三项汇总
+    total_deal_amt = df_fo['成交金额'].sum()
+    total_out_qty = df_fo['商品出库数量'].sum()
+    total_deal_qty = df_fo['商品成交数量'].sum()
+
     df_fo.loc[len(df_fo)] = [
         '合计','-','-','-', total_sales, total_receipts, total_refund_amt, total_refund_qty,
-        total_return_rate,'-','-','-', total_order_cost, total_gross_profit,
+        total_return_rate,total_deal_amt,total_out_qty,total_deal_qty, total_order_cost, total_gross_profit,
         '-', total_gross_rate
     ]
     
